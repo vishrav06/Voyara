@@ -78,10 +78,10 @@
             <li><a href="tours_index.html" class="active"><i class="fa-solid fa-map-location-dot"></i> Tours</a></li>
             <li><a href="../hotels/index.html"><i class="fa-solid fa-hotel"></i> Stays</a></li>
             <li><a href="../travel/index.html"><i class="fa-solid fa-plane-departure"></i> Travel</a></li>
-            <li><a href="bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+            <li><a href="../ai-guide.html"><i class="fa-solid fa-wand-magic-sparkles"></i> AI Guide</a></li>
         </ul>
         <div class="nav-spacer"></div>
-        <button class="nav-cta" onclick="openAuthModal()"><i class="fa-solid fa-circle-user"></i> My Account</button>
+        <button class="nav-cta" id="authBtn" onclick="openAuthModal()"><i class="fa-solid fa-circle-user"></i> My Account</button>
     </nav>
 
     <div class="page-wrap">
@@ -124,22 +124,50 @@
         </div>
 
         <footer class="page-footer">
-            <div class="footer-brand"><span class="footer-logo">Voyara</span><p class="footer-tagline">Your gateway to India's most beautiful destinations.</p></div>
-            <div class="footer-col"><h4>Explore</h4><ul><li><a href="tours_index.html">Tours & Destinations</a></li><li><a href="../hotels/index.html">Stays & Villas</a></li><li><a href="../travel/index.html">Travel & Routes</a></li></ul></div>
-            <div class="footer-col"><h4>Quick Links</h4><ul><li><a href="bookings.html">My Bookings</a></li><li><a href="../index.html">Home</a></li></ul></div>
+            <div class="footer-brand">
+                <span class="footer-logo">Voyara</span>
+                <p class="footer-tagline">Your gateway to India's most beautiful destinations. Travel smart, travel well.</p>
+                <span class="footer-team-label">Built By</span>
+                <div class="footer-team-names">
+                    <span class="footer-team-pill">Aritra</span>
+                    <span class="footer-team-pill">Gopinath Raghav</span>
+                    <span class="footer-team-pill">Shreyas</span>
+                    <span class="footer-team-pill">Vishrav</span>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="../tours_and_destinations/tours_index.html"><i class="fa-solid fa-map-location-dot"></i> Tours &amp; Attractions</a></li>
+                    <li><a href="../hotels/index.html"><i class="fa-solid fa-hotel"></i> Stays &amp; Villas</a></li>
+                    <li><a href="../travel/index.html"><i class="fa-solid fa-plane-departure"></i> Travel &amp; Routes</a></li>
+                    <li><a href="../tours_and_destinations/bookings.html"><i class="fa-solid fa-ticket"></i> My Bookings</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Top Destinations</h4>
+                <ul>
+                    <li><a href="../tours_and_destinations/city_details.html?city=Goa"><i class="fa-solid fa-location-dot"></i> Goa</a></li>
+                    <li><a href="../tours_and_destinations/city_details.html?city=Ooty"><i class="fa-solid fa-location-dot"></i> Ooty</a></li>
+                    <li><a href="../tours_and_destinations/city_details.html?city=Pondicherry"><i class="fa-solid fa-location-dot"></i> Pondicherry</a></li>
+                    <li><a href="../hotels/index.html"><i class="fa-solid fa-ellipsis"></i> 26+ Cities</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h4>Contact Us</h4>
+                <div class="footer-contact-item"><i class="fa-solid fa-envelope"></i><span><a href="/cdn-cgi/l/email-protection#ff8990869e8d9ed18b9a9e92bf98929e9693d19c9092"><span class="__cf_email__" data-cfemail="b7c1d8ced6c5d699c3d2d6daf7d0dad6dedb99d4d8da">[email&#160;protected]</span></a></span></div>
+                <div class="footer-contact-item"><i class="fa-solid fa-location-dot"></i><span>VIT University, Vellore,<br>Tamil Nadu — 632014</span></div>
+                <div class="footer-contact-item"><i class="fa-brands fa-github"></i><span><a href="https://github.com/aritraghosh2005/makeAtrip" target="_blank">github.com/aritraghosh2005</a></span></div>
+                <div class="footer-contact-item"><i class="fa-solid fa-code"></i><span>Web Dev Mini Project,<br>B.Tech CSE · VIT</span></div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2024 Voyara. Built with ♥ at VIT Vellore.</p>
+                <p>Aritra · Gopinath Raghav · Shreyas · Vishrav</p>
+            </div>
         </footer>
     </div>
 
-    <link rel="stylesheet" href="../chat-widget.css">
-    <link rel="stylesheet" href="../auth-modal.css">
-    <link rel="stylesheet" href="../profile-drawer.css">
-    <script src="https://unpkg.com/react@18/umd/react.development.js" crossorigin></script>
-    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js" crossorigin></script>
-    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
-    <script type="text/babel" src="../chat-widget.jsx"></script>
-    <script type="text/babel" src="../auth-modal.jsx"></script>
-    <script type="text/babel" src="../profile-drawer.jsx"></script>
-    <script src="tours_script.js"></script>
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="tours_script.js"></script>
     <script>
         // Watch for Supabase to populate the list, then swap skeleton → grid
         const observer = new MutationObserver(() => {
@@ -159,9 +187,4 @@
             if (sk.style.display !== 'none' && list.children.length === 0) {
                 sk.style.display = 'none';
                 list.style.display = 'grid';
-                list.innerHTML = `<div class="error-state"><i class="fa-solid fa-circle-exclamation"></i><h3>Could Not Load Destinations</h3><p>Check your Supabase connection or try refreshing.</p></div>`;
-            }
-        }, 6000);
-    </script>
-</body>
-</html>
+                list.
